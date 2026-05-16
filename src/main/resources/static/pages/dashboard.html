@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Student Task Manager</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">TaskMaster</div>
+            <ul class="nav-links">
+                <li><a href="#" class="active" id="nav-dashboard"><span>Dashboard</span></a></li>
+                <li><a href="#" id="nav-tasks"><span>My Tasks</span></a></li>
+            </ul>
+            <div class="logout-btn" id="logout-btn">
+                <span>Logout</span>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="header">
+                <h1>Welcome, <span id="user-display">Student</span>!</h1>
+                <button class="btn" style="width: auto; padding: 10px 20px;" id="add-task-btn">+ Add Task</button>
+            </header>
+
+            <!-- Summary Cards -->
+            <div class="summary-cards">
+                <div class="card">
+                    <h3>Total Tasks</h3>
+                    <div class="value" id="total-tasks">0</div>
+                </div>
+                <div class="card">
+                    <h3>Completed</h3>
+                    <div class="value" id="completed-tasks" style="color: var(--accent-color);">0</div>
+                </div>
+                <div class="card">
+                    <h3>Pending</h3>
+                    <div class="value" id="pending-tasks" style="color: #f39c12;">0</div>
+                </div>
+            </div>
+
+            <!-- Task Filters & List -->
+            <section class="task-section">
+                <div class="task-controls">
+                    <input type="text" class="form-group search-box" id="search-input" placeholder="Search tasks by title..." style="margin-bottom: 0;">
+                    <select id="priority-filter" class="form-group" style="margin-bottom: 0; padding: 10px; border-radius: 6px; border: 1px solid #ddd;">
+                        <option value="All">All Priorities</option>
+                        <option value="High">High</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Low">Low</option>
+                    </select>
+                </div>
+
+                <div class="task-list" id="task-list">
+                    <!-- Tasks will be injected here by JS -->
+                    <div class="auth-footer">Loading tasks...</div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Add/Edit Task Modal -->
+    <div id="task-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Add New Task</h2>
+                <span class="close" id="close-modal">&times;</span>
+            </div>
+            <form id="task-form">
+                <input type="hidden" id="task-id">
+                <div class="form-group">
+                    <label for="task-title">Title</label>
+                    <input type="text" id="task-title" required placeholder="What needs to be done?">
+                </div>
+                <div class="form-group">
+                    <label for="task-desc">Description</label>
+                    <textarea id="task-desc" class="form-group" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; height: 80px;"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="task-priority">Priority</label>
+                    <select id="task-priority" class="form-group" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px;">
+                        <option value="High">High</option>
+                        <option value="Medium" selected>Medium</option>
+                        <option value="Low">Low</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="task-date">Due Date</label>
+                    <input type="date" id="task-date">
+                </div>
+                <button type="submit" class="btn">Save Task</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/dashboard.js"></script>
+</body>
+</html>
